@@ -37,10 +37,12 @@ locals {
   instance_iam_profile_arn = var.instance_iam_profile_arn != "" ? var.instance_iam_profile_arn : aws_iam_instance_profile.this[0].arn
 
   init_script = templatefile("${path.module}/init.sh", {
-    region              = local.region
-    weka_log_group_name = "/wekaio/${var.data_services_name}"
-    proxy_url           = var.proxy_url
-    deploy_lambda_name  = var.deploy_lambda_name
+    region                  = local.region
+    weka_log_group_name     = "/wekaio/${var.data_services_name}"
+    proxy_url               = var.proxy_url
+    deploy_lambda_name      = var.deploy_lambda_name
+    custom_data_pre_deploy  = var.custom_data_pre_deploy
+    custom_data_post_deploy = var.custom_data_post_deploy
   })
 
   placement_group_name = var.use_placement_group ? var.placement_group_name == null ? aws_placement_group.this[0].name : var.placement_group_name : null

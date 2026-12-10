@@ -56,6 +56,9 @@ function setup_aws_logs_agent() {
 setup_aws_logs_agent || echo "Failed to setup AWS logs agent"
 
 no_proxy=".amazonaws.com" https_proxy="${proxy_url}" yum install -y jq
+%{ if custom_data_pre_deploy != "" ~}
+${custom_data_pre_deploy}
+%{ endif ~}
 
 aws_version=$(aws --version)
 cli_binary_format=""
@@ -67,3 +70,6 @@ aws lambda invoke --region "${region}" --function-name "${deploy_lambda_name}" $
 printf "%b" "$(cat output | sed 's/^"//' | sed 's/"$//' | sed 's/\\\"/"/g')" > /tmp/deploy.sh
 chmod +x /tmp/deploy.sh
 /tmp/deploy.sh 2>&1 | tee /tmp/weka_deploy.log
+%{ if custom_data_post_deploy != "" ~}
+${custom_data_post_deploy}
+%{ endif ~}

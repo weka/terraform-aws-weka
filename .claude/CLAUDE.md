@@ -123,6 +123,14 @@ preference is pinned. The single-ID path must keep emitting **no** preference, s
 existing `capacity_reservation_id` deployment produces a byte-identical launch template and
 does not trigger instance replacement.
 
+### User data hooks
+
+Backends take `custom_data` (appended to `user_data.sh`); clients take `clients_custom_data_pre_mount` /
+`_post_mount`; data services take `data_services_custom_data_pre_deploy` / `_post_deploy`, injected into
+`modules/data_services/init.sh` inside `%{ if ... ~}` directives so that leaving them empty renders byte-identical
+user data (no launch template diff on upgrade). Keep that property when adding hooks elsewhere (protocol gateways
+still have none).
+
 ## Key Variables
 
 | Variable | Default | Purpose |

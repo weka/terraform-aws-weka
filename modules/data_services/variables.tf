@@ -171,3 +171,15 @@ variable "iam_base_name" {
   description = "The prefix of the IAM role"
   default     = null
 }
+
+variable "custom_data_pre_deploy" {
+  type        = string
+  description = "Custom script to run on data services instances before the WEKA deploy step."
+  default     = ""
+}
+
+variable "custom_data_post_deploy" {
+  type        = string
+  description = "Custom script to run on data services instances after the WEKA deploy step completes."
+  default     = ""
+}

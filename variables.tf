@@ -1160,6 +1160,18 @@ variable "data_services_root_volume_size" {
   description = "The data services' root volume size."
 }
 
+variable "data_services_custom_data_pre_deploy" {
+  type        = string
+  description = "Custom script to run on data services instances before the WEKA deploy step."
+  default     = ""
+}
+
+variable "data_services_custom_data_post_deploy" {
+  type        = string
+  description = "Custom script to run on data services instances after the WEKA deploy step completes."
+  default     = ""
+}
+
 variable "data_services_weka_cgroups_mode" {
   type        = string
   description = "Weka cgroups mode, valid values are 'auto' and 'force_v2'"
