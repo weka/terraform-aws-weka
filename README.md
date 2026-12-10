@@ -811,6 +811,17 @@ Data services instances are optional instances that can be deployed alongside th
 }
 ```</details>
 
+### Custom provisioning
+Backends take `custom_data`; data services instances have their own pre/post hooks around the WEKA deploy step
+(e.g. sssd/identity, security agents, OS hardening, a `/tmp` remount before deploy):
+```hcl
+data_services_custom_data_pre_deploy  = "mount -o remount,exec /tmp"
+data_services_custom_data_post_deploy = "systemctl enable --now sssd"
+```
+Both run as root inside the instance user data. Leaving them unset keeps the launch template unchanged.
+Setting them creates a new launch template version only: running instances keep the old user data until they are
+replaced (instance refresh or scale event).
+
 ## Secret manager
 By default, if not provided explicitly to the module, we will set:
 ```hcl
@@ -1068,6 +1079,8 @@ The `helper_commands` part in the output provides lambda call that can be used t
 | <a name="input_custom_prefix"></a> [custom\_prefix](#input\_custom\_prefix) | Custom prefix for resources. The supported keys are: lb, db, kms, cloudwatch, sfn, lambda, secrets, ec2, iam, obs | `map(string)` | `{}` | no |
 | <a name="input_data_services_capacity_reservation_id"></a> [data\_services\_capacity\_reservation\_id](#input\_data\_services\_capacity\_reservation\_id) | The ID of the capacity reservation in which to run the data services instances. Mutually exclusive with data\_services\_capacity\_reservation\_resource\_group\_arn. | `string` | `null` | no |
 | <a name="input_data_services_capacity_reservation_resource_group_arn"></a> [data\_services\_capacity\_reservation\_resource\_group\_arn](#input\_data\_services\_capacity\_reservation\_resource\_group\_arn) | The ARN of a capacity reservation resource group (pool) in which to run the data services instances. Use this instead of data\_services\_capacity\_reservation\_id to draw from several capacity reservations. Mutually exclusive with data\_services\_capacity\_reservation\_id. | `string` | `null` | no |
+| <a name="input_data_services_custom_data_post_deploy"></a> [data\_services\_custom\_data\_post\_deploy](#input\_data\_services\_custom\_data\_post\_deploy) | Custom script to run on data services instances after the WEKA deploy step completes. | `string` | `""` | no |
+| <a name="input_data_services_custom_data_pre_deploy"></a> [data\_services\_custom\_data\_pre\_deploy](#input\_data\_services\_custom\_data\_pre\_deploy) | Custom script to run on data services instances before the WEKA deploy step. | `string` | `""` | no |
 | <a name="input_data_services_instance_ami_id"></a> [data\_services\_instance\_ami\_id](#input\_data\_services\_instance\_ami\_id) | AMI ID to use, Amazon Linux 2023 is the supported OS. | `string` | `null` | no |
 | <a name="input_data_services_instance_iam_profile_arn"></a> [data\_services\_instance\_iam\_profile\_arn](#input\_data\_services\_instance\_iam\_profile\_arn) | The data services instance IAM profile ARN | `string` | `""` | no |
 | <a name="input_data_services_instance_type"></a> [data\_services\_instance\_type](#input\_data\_services\_instance\_type) | The data services instance type to deploy | `string` | `"m6i.xlarge"` | no |

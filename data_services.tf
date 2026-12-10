@@ -29,5 +29,7 @@ module "data_services" {
   capacity_reservation_id                 = var.data_services_capacity_reservation_id
   capacity_reservation_resource_group_arn = var.data_services_capacity_reservation_resource_group_arn
   root_volume_size                        = var.data_services_root_volume_size
+  custom_data_pre_deploy                  = var.data_services_custom_data_pre_deploy
+  custom_data_post_deploy                 = var.data_services_custom_data_post_deploy
   depends_on                              = [aws_autoscaling_group.autoscaling_group, aws_lb.alb, module.network]
 }
