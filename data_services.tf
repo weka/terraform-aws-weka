@@ -8,7 +8,7 @@ module "data_services" {
   cluster_name                            = var.cluster_name
   instance_type                           = var.data_services_instance_type
   key_pair_name                           = var.enable_key_pair ? var.key_pair_name == null ? aws_key_pair.generated_key[0].key_name : var.key_pair_name : null
-  assign_public_ip                        = var.assign_public_ip
+  assign_public_ip                        = local.assign_public_ip
   placement_group_name                    = local.backends_placement_group_name
   use_placement_group                     = var.use_placement_group
   weka_volume_size                        = var.data_services_weka_volume_size
